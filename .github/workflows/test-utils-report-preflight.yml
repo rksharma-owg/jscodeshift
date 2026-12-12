@@ -1,0 +1,11 @@
+name: jscodeshift test reporter preflight
+on:
+  push:
+    branches: [preflight/test-utils-report]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml

@@ -13,6 +13,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 3
+      - name: Verify and check out the contribution
+        shell: bash
+        run: |
+          patch=$(git rev-parse "$GITHUB_SHA^")
+          git checkout --detach "$patch"
+          test "$(git rev-parse HEAD)" = "$patch"
+          test "$(git rev-parse HEAD^)" = e44815232acb1ef312dfc144dcbc44e2c94a0d7c
+          printf 'Contribution: %s\nBaseline: %s\n' "$patch" "$(git rev-parse HEAD^)"
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7
         with:
